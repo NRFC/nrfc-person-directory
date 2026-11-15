@@ -199,11 +199,11 @@ class PersonDirectory {
 	public function register_people_block() {
 		// Register editor script (no build step; plain ES5-ish using WP globals)
 		$handle = 'person-directory-people-block';
-		$src    = plugin_dir_url( __DIR__ ) . 'assets/people-block.js';
+		$src    = plugin_dir_url( dirname( __DIR__ ) . '/nrfc-person-directory.php' ) . 'assets/people-block.js';
 		wp_register_script(
 			$handle,
 			$src,
-			array( 'wp-blocks', 'wp-element', 'wp-components', 'wp-i18n', 'wp-data', 'wp-api-fetch', 'wp-block-editor' ),
+			array( 'wp-blocks', 'wp-element', 'wp-components', 'wp-i18n', 'wp-data', 'wp-api-fetch', 'wp-block-editor', 'wp-server-side-render' ),
 			'1.0.0',
 			true
 		);
@@ -280,7 +280,7 @@ class PersonDirectory {
 
 		// Enqueue the CSS file if not already enqueued
 		if ( ! wp_style_is( 'person-directory-block-styles', 'enqueued' ) ) {
-			$css_url = plugin_dir_url( __DIR__ ) . 'assets/view.css';
+			$css_url = plugin_dir_url( dirname( __DIR__ ) . '/nrfc-person-directory.php' ) . 'assets/view.css';
 
 			wp_enqueue_style(
 				'person-directory-block-styles',
@@ -754,4 +754,3 @@ class PersonListWidget extends \WP_Widget {
 		echo $args['after_widget'];
 	}
 }
-

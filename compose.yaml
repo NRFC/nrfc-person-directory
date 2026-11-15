@@ -33,6 +33,7 @@ services:
       - wordpress_data:/var/www/html
       - ./nrfc-person-directory.php:/var/www/html/wp-content/plugins/nrfc-person-directory/nrfc-person-directory.php:ro
       - ./src:/var/www/html/wp-content/plugins/nrfc-person-directory/src:ro
+      - ./assets:/var/www/html/wp-content/plugins/nrfc-person-directory/assets:ro
     healthcheck:
       test: ["CMD", "curl", "--fail", "--silent", "--output", "/dev/null", "http://localhost/wp-login.php"]
       interval: 5s
@@ -59,6 +60,7 @@ services:
       - wordpress_data:/var/www/html
       - ./nrfc-person-directory.php:/var/www/html/wp-content/plugins/nrfc-person-directory/nrfc-person-directory.php:ro
       - ./src:/var/www/html/wp-content/plugins/nrfc-person-directory/src:ro
+      - ./assets:/var/www/html/wp-content/plugins/nrfc-person-directory/assets:ro
     entrypoint: ["/bin/sh", "-ec"]
     command:
       - |
